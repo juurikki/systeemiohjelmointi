@@ -7,6 +7,7 @@ Mikko Jutila 2026
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 typedef struct LINE {
     char*        text; // the text 
@@ -23,6 +24,11 @@ int main(int argc, char* argv[]) {
         exit(1);
     }
 
+    if (strcmp(argv[1], argv[2]) == 0) {
+        fprintf(stderr, "error: input and output file must differ\n");
+        exit(1);
+    }
+
     if (argc > 2) {
         outfile = fopen(argv[2], "w");
         if (outfile == NULL) {
@@ -31,7 +37,6 @@ int main(int argc, char* argv[]) {
         }
     } else {
         outfile = stdout;
-        printf("Opened stdout for output.\n");
     }
     
     if (argc > 1) {
@@ -42,7 +47,6 @@ int main(int argc, char* argv[]) {
         }
     } else {
         infile = stdin;
-        printf("Opened stdin for input.\n");
     }
 
     while (true) { 
@@ -54,11 +58,16 @@ int main(int argc, char* argv[]) {
 
         if (getline(&text, &n, infile) == -1) {
             free(text);
+            if (ferror(infile)) {
+                fprintf(stderr, "error: error reading file\n");
+                exit(1);
+            }
             break;
         }
 
         // add a new line to the beginning of list
-        if (line *newline = malloc(sizeof(line)) == NULL) {
+        line *newline;
+        if ((newline = malloc(sizeof(line))) == NULL) {
             fprintf(stderr, "error: malloc failed");
             exit(1);
         }
