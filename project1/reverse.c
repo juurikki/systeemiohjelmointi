@@ -29,7 +29,6 @@ int main(int argc, char* argv[]) {
             fprintf(stderr, "error: cannot open file '%s'\n", argv[2]);
             exit(1);
         }
-        printf("Opened output file '%s'\n", argv[2]);
     } else {
         outfile = stdout;
         printf("Opened stdout for output.\n");
@@ -41,7 +40,6 @@ int main(int argc, char* argv[]) {
             fprintf(stderr, "error: cannot open file '%s'\n", argv[1]);
             exit(1);
         }
-        printf("Opened input file '%s'.\n", argv[1]);
     } else {
         infile = stdin;
         printf("Opened stdin for input.\n");
@@ -60,7 +58,10 @@ int main(int argc, char* argv[]) {
         }
 
         // add a new line to the beginning of list
-        line *newline = malloc(sizeof(line));
+        if (line *newline = malloc(sizeof(line)) == NULL) {
+            fprintf(stderr, "error: malloc failed");
+            exit(1);
+        }
         newline->text = text;
         newline->next = topline;
         topline = newline;
