@@ -33,12 +33,13 @@ int main(int argc, char* argv[]) { // usage: my-grep <searchterm> [file ...]
         while (true) {
             // read a line from input file/stream
 
-            if (getline(&line, &mem, readfile) == -1) { //
-                if (feof(readfile)) {break;}
-                if (errno == ENOMEM) {
+            if (getline(&line, &mem, readfile) == -1) { // getline returns -1 in case of EOF or error
+                if (feof(readfile)) {break;} // in case of EOF, break out of the getline loop
+                if (errno == ENOMEM) { // in case of malloc error, announce the error and exit with code 1
                     fprintf(stderr, "my-grep: error allocating memory\n");
                     exit(1);
                 }
+                // if we get here, there was some other error. announce that and exit with code 1
                 fprintf(stderr, "my-grep: unknown error\n");
                 exit(1);
             }
