@@ -7,8 +7,6 @@ Mikko Jutila 2026
 
 #include <stdio.h>
 #include <stdint.h>
-#include <stdlib.h>
-#include <errno.h>
 
 int main(int argc, char* argv[]) { // usage: my-zip <file1> [file2 ...] [> output-file]
 
