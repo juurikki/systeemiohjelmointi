@@ -1,0 +1,56 @@
+/* 
+CT30A3370 Käyttöjärjestelmät ja systeemiohjelmointi 
+Harjoitusprojekti 2: Unix Utilities - my-grep
+
+Mikko Jutila 2026
+*/
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <errno.h>
+
+int main(int argc, char* argv[]) { // usage: my-grep <searchterm> [file ...]
+
+    if (argc < 2) {
+        printf("my-grep: searchterm [file ...]\n");
+        exit(1);
+    }
+
+    char* searchterm = argv[1];
+
+    for (int i = 2; i < argc; i++) { // loop through the filenames given as args
+        // read the file
+        FILE *readfile = fopen(argv[i], "r");
+        if (readfile == NULL) {
+            fprintf(stderr, "my-grep: cannot open file\n");
+            exit(1);
+        }
+
+        size_t mem = 0; // size of memory that getline allocates
+        char *line = NULL;
+        
+        while (true) {
+            // read a line from input file/stream
+
+            if (getline(&line, &mem, readfile) == -1) { //
+                if (feof(readfile)) {break;}
+                if (errno == ENOMEM) {
+                    fprintf(stderr, "my-grep: error allocating memory\n");
+                    exit(1);
+                }
+                fprintf(stderr, "my-grep: unknown error\n");
+                exit(1);
+            }
+
+            if (strstr(line, searchterm) != NULL) { // strstr returns a non-null only if the searchterm is found
+                // if the searchterm is an empty string, all lines will match.
+                printf("%s", line);
+            }
+        }
+    }
+
+    exit(0);
+}
+
+/* eof */
