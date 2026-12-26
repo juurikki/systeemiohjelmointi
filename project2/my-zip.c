@@ -27,7 +27,9 @@ int main(int argc, char* argv[]) { // usage: my-zip <file1> [file2 ...] [> outpu
 
         // initialize the run length and content variables
         uint8_t last_ch;
-        if (int c = fgetc(fileptr) != EOF) {last_ch = (uint8_t) c;}
+        int c = fgetc(fileptr);
+        if (c != EOF) {
+            last_ch = (uint8_t) c;}
         else {break;} // EOF might be right at the very start
 
         uint32_t runlen = 1;
