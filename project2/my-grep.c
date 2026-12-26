@@ -49,6 +49,7 @@ int main(int argc, char* argv[]) { // usage: my-grep <searchterm> [file ...]
                 printf("%s", line);
             }
         }
+        fclose(readfile);
     }
 
     exit(0);
