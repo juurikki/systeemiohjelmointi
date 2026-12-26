@@ -37,10 +37,17 @@ int main(int argc, char* argv[]) { // usage: my-zip <file1> [file2 ...] [> outpu
         while (true) {
             int c = fgetc(fileptr); // this has to be int to catch EOF value
 
-            if (c == last_ch) {runlen += 1;} // if it's the same character, just increment the counter.
+            if (c == last_ch) { // if it's the same character, just increment the counter.
+                if (runlen == UINT32_MAX) { // if the run length is about to overflow, write a max-length run and start a new one
+                    fwrite(&runlen, sizeof(uint32_t), 1, stdout); // run length as 32-bit unsigned integer
+                    fwrite(&last_ch, sizeof(uint8_t), 1, stdout); // run content as 8-bit character
+                    // if you have a file that triggers this condition, what are you doing?
+                    runlen = 1;
+                } else { runlen += 1; }
+            } 
             else {
                 // character changed, encode the previous run to stdout (piped to an output file if the user wants)
-                fwrite(&runlen, sizeof(uint32_t), 1, stdout);          // run length as 32-bit unsigned integer
+                fwrite(&runlen, sizeof(uint32_t), 1, stdout); // run length as 32-bit unsigned integer
                 fwrite(&last_ch, sizeof(uint8_t), 1, stdout); // run content as 8-bit character
 
                 // check for EOF, break out of encoding loop if so.
