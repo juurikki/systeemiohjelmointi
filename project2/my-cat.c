@@ -17,7 +17,7 @@ int main(int argc, char* argv[]) { // this takes any number of filenames as argu
     for (int i = 1; i < argc; i++) { // loop through the filenames in argv, starting from 1 (argv[0] is the my-cat command itself, the rest are arguments)
         FILE *readfile = fopen(argv[i], "r");
         if (readfile == NULL) {
-            fprintf(stderr, "error: failed to open file '%s'.\n", argv[i]);
+            fprintf(stderr, "my-cat: cannot open file.\n");
             exit(1);
         }
 
