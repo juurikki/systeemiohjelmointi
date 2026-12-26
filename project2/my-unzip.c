@@ -7,13 +7,11 @@ Mikko Jutila 2026
 
 #include <stdio.h>
 #include <stdint.h>
-#include <stdlib.h>
-#include <errno.h>
 
 int main(int argc, char* argv[]) { // usage: my-zip <file1> [file2 ...] [> output-file]
 
     if (argc < 2) { // too few arguments -> print error and exit with code 1
-        printf("my-zip: file1 [file2 ...]\n");
+        printf("my-unzip: file1 [file2 ...]\n");
         exit(1);
     }
 
@@ -21,7 +19,7 @@ int main(int argc, char* argv[]) { // usage: my-zip <file1> [file2 ...] [> outpu
         // read the file
         FILE *fileptr = fopen(argv[i], "r");
         if (fileptr == NULL) {
-            fprintf(stderr, "my-zip: cannot open file\n");
+            fprintf(stderr, "my-unzip: cannot open file\n");
             exit(1);
         }
         
