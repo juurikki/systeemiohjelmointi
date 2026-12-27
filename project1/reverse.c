@@ -57,7 +57,10 @@ int main(int argc, char* argv[]) {
         char *text = NULL;
 
         if (getline(&text, &mem, infile) == -1) { // getline allocates the memory needed and stores the start pointer in text
-            if (feof(infile)) break; // getline returns -1 in case of EOF, this is expected, break out of file reading loop
+            if (feof(infile)) {// getline returns -1 in case of EOF, this is expected, break out of file reading loop
+                fclose(infile);
+                break; 
+            }
             if (errno = ENOMEM) { // malloc error
                 fprintf(stderr, "error %d: malloc failed\n", errno);
                 exit(1);
@@ -93,6 +96,7 @@ int main(int argc, char* argv[]) {
         free(poppedline->text);
         free(poppedline);
     }
+    fclose(outfile);
 
     exit(0);
 }
