@@ -20,7 +20,7 @@ int main(int argc, char* argv[]) {
     LINE *topline = NULL; // first element of stack-like linked list
 
     if (argc > 3) {
-        printf("usage: reverse <input> <output>\n");
+        fprintf(stderr, "usage: reverse <input> <output>\n");
         exit(1);
     }
 
