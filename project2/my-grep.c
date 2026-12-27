@@ -10,18 +10,34 @@ Mikko Jutila 2026
 #include <string.h>
 #include <errno.h>
 
+void grep(char* searchterm, char* filename);
+
 int main(int argc, char* argv[]) { // usage: my-grep <searchterm> [file ...]
 
     if (argc < 2) {
-        printf("my-grep: searchterm [file ...]\n");
+        fprintf(stderr, "my-grep: searchterm [file ...]\n");
         exit(1);
     }
 
     char* searchterm = argv[1];
 
+    if (argc == 2) {
+        grep(searchterm, NULL);
+    }
+
     for (int i = 2; i < argc; i++) { // loop through the filenames given as args
+        grep(searchterm, argv[i]);
+    }
+
+    exit(0);
+}
+
+void grep(char* searchterm, char* filename) {
         // read the file
-        FILE *readfile = fopen(argv[i], "r");
+        FILE *readfile;
+        if (filename == NULL) { readfile = stdin; }
+        else { readfile = fopen(filename, "r"); }
+
         if (readfile == NULL) {
             fprintf(stderr, "my-grep: cannot open file\n");
             exit(1);
@@ -50,9 +66,6 @@ int main(int argc, char* argv[]) { // usage: my-grep <searchterm> [file ...]
             }
         }
         fclose(readfile);
-    }
-
-    exit(0);
 }
 
 /* eof */
