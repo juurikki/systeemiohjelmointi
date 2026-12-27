@@ -8,6 +8,7 @@ Mikko Jutila 2026
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <errno.h>
 
 typedef struct line {
     char*        text; // content of the line
@@ -55,12 +56,15 @@ int main(int argc, char* argv[]) {
         size_t mem = 0; // size of memory that getline allocates
         char *text = NULL;
 
-        if (getline(&text, &mem, infile) == -1) {
-            if (ferror(infile)) {
-                fprintf(stderr, "error: error reading file\n");
+        if (getline(&text, &mem, infile) == -1) { // getline allocates the memory needed and stores the start pointer in text
+            if (feof(infile)) break; // getline returns -1 in case of EOF, this is expected, break out of file reading loop
+            if (errno = ENOMEM) { // malloc error
+                fprintf(stderr, "error %d: malloc failed\n", errno);
                 exit(1);
             }
-            break;
+            // some non-malloc error with readline
+            fprintf(stderr, "error: error reading file\n");
+            exit(1);
         }
 
         // strip newline (to make the last line behave the same with or without a \n at the end)
