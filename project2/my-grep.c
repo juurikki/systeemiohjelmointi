@@ -65,6 +65,7 @@ void grep(char* searchterm, char* filename) {
                 printf("%s", line);
             }
         }
+        free(line);
         fclose(readfile);
 }
 
